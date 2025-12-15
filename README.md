@@ -3,7 +3,7 @@
 Este repositório contém uma versão sanitizada do workflow n8n **"API CCEE - 7 dx"**. O fluxo consulta a API da CCEE para obter migrações e medições por Unidade Consumidora (UC) e exporta resultados para Google Sheets.
 
 AVISO IMPORTANTE
-- Este repositório é público. O arquivo `workflow.sanitized.json` NÃO contém credenciais nem IDs sensíveis — estes foram substituídos por placeholders.
+- Este repositório é público. O arquivo `ccee-simplifica.json` NÃO contém credenciais nem IDs sensíveis — estes foram substituídos por placeholders.
 - Antes de executar, configure credenciais e IDs no seu ambiente n8n. Nunca comite segredos (service account JSON, client_secret, ENCRYPTION_KEY, `.env`, etc.).
 
 Conteúdo
