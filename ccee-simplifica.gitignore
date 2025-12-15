@@ -1,0 +1,14 @@
+# Local environment files
+.env
+.env.local
+.env.*.local
+
+# n8n exports / original with credentials (keep out of repo)
+workflow.json
+*.secret.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,1102 @@
+{
+  "name": "API CCEE - 7 dx",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "hour": 6,
+              "minute": 30
+            }
+          ]
+        }
+      },
+      "id": "a203c04a-dd45-4876-bf4b-4d467a771fa1",
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Pega o array principal\nconst data = $json;\n\n// O que você precisa está em data.migracao\nconst migracoes = data.migracao;\n\n// Transforma cada migração em um novo item\nreturn migracoes.map(m => ({\n  json: {\n    idMigracao: m.idMigracao,\n    unidadeConsumidora: m.codigoUnidadeConsumidora,\n    agenteConcessionariaUC: m.codigoAgenteConcessionariaUnidadeConsumidora,\n    agenteConcessionaria: m.codigoAgenteConcessionaria,\n    agenteSupridora: m.codigoAgenteSupridora,\n    tipoDocumento: m.tipoDocumento,\n    numeroDocumento: m.numeroDocumento,\n    agenteVarejista: m.codigoAgenteVarejista,\n    mesReferencia: m.mesReferencia,\n    dataDenuncia: m.dataDenuncia,\n    codigoPerfilVarejista: m.codigoPerfilVarejista,\n    dataSolicitacao: m.dataSolicitacao,\n    statusMigracao: m.statusMigracao,\n    submercado: m.submercado,\n    valorDHC: m.valorDHC,\n    valorMusd: m.valorMusd,\n    pagamentoMulta: m.pagamentoMulta,\n    justificativa: m.justificativa,\n    dataValidacao: m.dataValidacao,\n    emailUC: m.emailUnidadeConsumidora,\n    comentario: m.comentario,\n    idCelebracaoCER: m.idCelebracaoCER\n  }\n}));\n"
+      },
+      "id": "44a76d61-a87c-492b-84a4-a5dc44135673",
+      "name": "Transforma Dados",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        -528
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Consulta de Migrações\nMigrações total com referência mensal.",
+        "height": 320,
+        "width": 1008
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -688
+      ],
+      "id": "c8e79374-5b7b-457a-baae-3d15ba61fae7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83d6a107-9325-45c8-b417-ffb08b612118",
+              "name": "dataInicio",
+              "value": "={{ \n  new Date().getFullYear() + '-' +\n  (new Date().getMonth() + 1).toString().padStart(2, '0') + '-01T00:05:00-03:00'\n}}",
+              "type": "string"
+            },
+            {
+              "id": "46c6a669-f1d4-4ee3-9111-252f2ea22722",
+              "name": "dataFim",
+              "value": "={{ \n  new Date().getFullYear() + '-' +\n  (new Date().getMonth() + 1).toString().padStart(2, '0') + '-' +\n  new Date().getDate().toString().padStart(2, '0') + 'T00:00:00-03:00'\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1344,
+        -112
+      ],
+      "id": "c4c88ca6-9485-4216-bccc-a6ed9d2aa7a5",
+      "name": "Att Data"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        576,
+        -112
+      ],
+      "id": "08482fa2-2a70-4c9d-b00b-10d4fa990644",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "content": "## Filtro de uma UC\n**Altere const = codigoUnidadeConsumidoa",
+        "height": 384,
+        "width": 1568
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        528,
+        384
+      ],
+      "id": "63925861-0173-4244-af79-bbfb9411d4cb",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "hour": 6,
+              "minute": 30
+            }
+          ]
+        }
+      },
+      "id": "60464ee2-d576-4cec-8a98-c2ccf1c1d95c",
+      "name": "Cron Trigger1",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        640,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_SHEET_NAME_OR_GID",
+          "mode": "list"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -112
+      ],
+      "id": "4dfe4c9f-2b34-4e7c-bccf-958c62ca5878",
+      "name": "Lê DB Credenciais"
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://api-abm.ccee.org.br/sso/oauth/token",
+        "options": {
+          "bodyContentType": "form-urlencoded"
+        },
+        "bodyParametersUi": {
+          "parameter": [
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.client_secret }}"
+            }
+          ]
+        }
+      },
+      "id": "444b8335-4019-4f96-aa28-8706eb3b1970",
+      "name": "Gera Token CCEE",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api-abm.ccee.org.br/v1/concessionaria/migracoes/",
+        "options": {},
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$node[\"Gera Token CCEE\"].json[\"access_token\"]}}"
+            },
+            {
+              "name": "codigoAgente",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgente }}"
+            },
+            {
+              "name": "codigoPerfil",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoPerfil }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "queryParametersUi": {
+          "parameter": [
+            {
+              "name": "mesReferenciaInicial",
+              "value": "2025-07"
+            },
+            {
+              "name": "codigoAgenteConcessionaria",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgenteConcessionaria }}"
+            },
+            {
+              "name": "mesReferenciaFinal",
+              "value": "={{DateTime.local().year+'-'+DateTime.local().month}}"
+            },
+            {
+              "name": "statusMigracao",
+              "value": "CONCLUIDA"
+            }
+          ]
+        }
+      },
+      "id": "41264289-fac9-4fde-8f3f-fa8ed8743da7",
+      "name": "Gera Lista Migrados 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        -112
+      ],
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "url": "https://api-abm.ccee.org.br/v1/concessionaria/migracoes/",
+        "options": {},
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$node[\"Gera Token CCEE\"].json[\"access_token\"]}}"
+            },
+            {
+              "name": "codigoAgente",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgente }}"
+            },
+            {
+              "name": "codigoPerfil",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoPerfil }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "queryParametersUi": {
+          "parameter": [
+            {
+              "name": "mesReferenciaInicial",
+              "value": "2025-01"
+            },
+            {
+              "name": "codigoAgenteConcessionaria",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgenteConcessionaria }}"
+            },
+            {
+              "name": "mesReferenciaFinal",
+              "value": "2025-12"
+            },
+            {
+              "name": "statusMigracao",
+              "value": "CONCLUIDA"
+            }
+          ]
+        }
+      },
+      "id": "a69e6a3f-9666-42eb-8754-4b2ada1b1fbc",
+      "name": "Gera Lista Migrados",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        -528
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- CONFIGURAÇÕES ---\nconst token = $node[\"Gera Token CCEE\"].json[\"access_token\"];\nconst dataInicio = $json.dataInicio;\nconst dataFim = $json.dataFim;\n//const dataInicio = \"2025-11-01T00:05:00-03:00\";\n//const dataFim = \"2025-12-01T00:00:00-03:00\";\nconst situacaoMedicao = \"CONSISTIDA\";\nconst MAX_CONCURRENT = 15;\nconst uri = \"https://api-abm.ccee.org.br/v1/concessionaria/consumo/medicoes/\";\n\n// --- DADOS DA KEY READER (fora do loop) ---\n//const keyReaderAll = $items(\"Lê DB Credenciais\", 0);\n//const agenteAtual = keyReaderAll[$itemIndex].json;\n\nconst codigoAgente = $('Loop Over Items').first().json.codigoAgente;\nconst codigoPerfil = $('Loop Over Items').first().json.codigoPerfil;\n\n// --- CAPTURA AGENTES DO NÓ \"Get Migrações\" ---\nconst migracoes = $json.migracao || [];\nconst agentes = migracoes\n  .map(m => m.codigoUnidadeConsumidora)\n  .filter(c => !!c);\n\nconsole.log(`Iniciando consulta para ${agentes.length} agentes...`);\n\n// --- FUNÇÃO DE CHAMADA À API COM PAGINAÇÃO ---\nasync function getMedicoes(codigoUnidadeConsumidora) {\n  let allMedicoes = [];\n  let indexProximaPagina = null;\n\n  do {\n    const options = {\n      method: \"GET\",\n      uri,\n      json: true,\n      headers: {\n        Authorization: `Bearer ${token}`,\n        codigoAgente,\n        codigoPerfil,\n        Accept: \"application/json\",\n      },\n      qs: {\n        dataInicio,\n        dataFim,\n        codigoUnidadeConsumidora,\n        situacaoMedicao,\n        indexProximaPagina,\n      },\n    };\n\n    const resp = await this.helpers.request(options);\n    const body = resp?.body ?? resp;\n\n    if (body?.medicoes) {\n      // Mantém apenas os campos necessários\n      const medicoesFiltradas = body.medicoes.map(m => ({\n        codigoUnidadeConsumidora: m.codigoUnidadeConsumidora,\n        dataReferenciaConsumo: m.dataReferenciaConsumo,\n        consumo: m.consumo,\n        situacaoMedicao: m.situacaoMedicao,\n      }));\n      allMedicoes = allMedicoes.concat(medicoesFiltradas);\n    }\n\n    indexProximaPagina = body?.indexProximaPagina || null;\n  } while (indexProximaPagina);\n\n  return {\n    codigoUnidadeConsumidora,\n    medicoes: allMedicoes,\n  };\n}\n\n// --- EXECUTOR COM LIMITE DE CONCORRÊNCIA ---\nasync function runWithLimit(codigos, limit) {\n  const results = [];\n  const queue = [...codigos];\n\n  async function worker() {\n    while (queue.length > 0) {\n      const codigo = queue.shift();\n      try {\n        const result = await getMedicoes.call(this, codigo);\n        results.push(result);\n      } catch (err) {\n        results.push({\n          codigoUnidadeConsumidora: codigo,\n          error: err.message || err.toString(),\n        });\n      }\n    }\n  }\n\n  const workers = Array.from({ length: Math.min(limit, codigos.length) }, () =>\n    worker.call(this)\n  );\n  await Promise.all(workers);\n  return results;\n}\n\n// --- EXECUÇÃO ---\nconst resultados = await runWithLimit.call(this, agentes, MAX_CONCURRENT);\n\n// --- AGRUPAMENTO E SOMA ---\nconst finais = resultados\n  .filter(r => r != null && !r.error)\n  .map(r => {\n    const totalConsumo = r.medicoes\n      .reduce((acc, m) => acc + (m.consumo || 0), 0);\n\n    const consumoFormatado = totalConsumo\n      .toFixed(2)         // 2 casas decimais\n      .replace(\".\", \",\"); // troca ponto por vírgula\n\n    const totalIntervalos = r.medicoes.length;\n\n    return {\n      json: {\n        codigoUnidadeConsumidora: r.codigoUnidadeConsumidora,\n        consumo: consumoFormatado,\n        intervalos: totalIntervalos,\n      },\n    };\n  });\nconsole.log(`Sucesso: ${finais.length}/${agentes.length} agentes processados`);\nreturn finais;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        -112
+      ],
+      "id": "2fcf2b91-8791-454a-92f4-359788022115",
+      "name": "Extração Dados Medições",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "remove",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Consumo_mensal",
+          "mode": "name"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        -112
+      ],
+      "id": "2859af80-25d0-4675-a1e1-7bd01557de4d",
+      "name": "Apaga Planilha existente 2",
+      "alwaysOutputData": false,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "title": "Consumo_mensal",
+        "options": {
+          "index": 0
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        -112
+      ],
+      "id": "e77aa0d0-2dc2-4642-9b94-49d317f610e6",
+      "name": "Cria nova Planilha 2",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Consumo_mensal",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "codigoUnidadeConsumidora",
+              "displayName": "codigoUnidadeConsumidora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consumo",
+              "displayName": "consumo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "intervalos",
+              "displayName": "intervalos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        64
+      ],
+      "id": "46a2f205-a231-4d9f-9279-4291aa267d65",
+      "name": "Exporta para DB 2"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Lista_migrados",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "idMigracao",
+              "displayName": "idMigracao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "unidadeConsumidora",
+              "displayName": "unidadeConsumidora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "agenteConcessionariaUC",
+              "displayName": "agenteConcessionariaUC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "agenteConcessionaria",
+              "displayName": "agenteConcessionaria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "agenteSupridora",
+              "displayName": "agenteSupridora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tipoDocumento",
+              "displayName": "tipoDocumento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "numeroDocumento",
+              "displayName": "numeroDocumento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "agenteVarejista",
+              "displayName": "agenteVarejista",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mesReferencia",
+              "displayName": "mesReferencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "dataDenuncia",
+              "displayName": "dataDenuncia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "codigoPerfilVarejista",
+              "displayName": "codigoPerfilVarejista",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "dataSolicitacao",
+              "displayName": "dataSolicitacao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statusMigracao",
+              "displayName": "statusMigracao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submercado",
+              "displayName": "submercado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "valorDHC",
+              "displayName": "valorDHC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "valorMusd",
+              "displayName": "valorMusd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pagamentoMulta",
+              "displayName": "pagamentoMulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "justificativa",
+              "displayName": "justificativa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "dataValidacao",
+              "displayName": "dataValidacao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emailUC",
+              "displayName": "emailUC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "comentario",
+              "displayName": "comentario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "idCelebracaoCER",
+              "displayName": "idCelebracaoCER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1776,
+        -528
+      ],
+      "id": "b08b4af8-73db-4588-8b6f-8331c2ddf51d",
+      "name": "Exporta para DB"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "title": "Lista_migrados",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1776,
+        -656
+      ],
+      "id": "94780df0-d8b4-421c-8cd5-af8122b862b1",
+      "name": "Cria nova Planilha"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "remove",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Loop Over Items').item.json.id_sheets }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Lista_migrados",
+          "mode": "name"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        -656
+      ],
+      "id": "01e04980-7804-408f-bf87-82822679de81",
+      "name": "Apaga Planilha existente",
+      "alwaysOutputData": false,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_SHEET_NAME_OR_GID",
+          "mode": "list"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "UF",
+              "lookupValue": "GO"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        544
+      ],
+      "id": "ce98c6d1-6a34-415d-9c34-5966a7a52e6e",
+      "name": "Filtro de Localidade"
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://api-abm.ccee.org.br/sso/oauth/token",
+        "options": {
+          "bodyContentType": "form-urlencoded"
+        },
+        "bodyParametersUi": {
+          "parameter": [
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.client_secret }}"
+            }
+          ]
+        }
+      },
+      "id": "81b251dc-a50b-4d6c-b5dc-161d7065197b",
+      "name": "Gera Token CCEE 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e10f8d3e-6f02-43b6-b5b5-b8c0ad2430a1",
+              "name": "codigoUnidadeConsumidora",
+              "value": "={{ [UC] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1392,
+        544
+      ],
+      "id": "bc6b7f83-d8f4-4456-b6df-b7b593ec3c6f",
+      "name": "Insira a UC"
+    },
+    {
+      "parameters": {
+        "url": "https://api-abm.ccee.org.br/v1/concessionaria/migracoes/",
+        "options": {},
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$node[\"Gera Token CCEE\"].json[\"access_token\"]}}"
+            },
+            {
+              "name": "codigoAgente",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgente }}"
+            },
+            {
+              "name": "codigoPerfil",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoPerfil }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "queryParametersUi": {
+          "parameter": [
+            {
+              "name": "mesReferenciaInicial",
+              "value": "2025-07"
+            },
+            {
+              "name": "codigoAgenteConcessionaria",
+              "value": "={{ $('Lê DB Credenciais').item.json.codigoAgenteConcessionaria }}"
+            },
+            {
+              "name": "mesReferenciaFinal",
+              "value": "={{DateTime.local().year+'-'+DateTime.local().month}}"
+            },
+            {
+              "name": "statusMigracao",
+              "value": "CONCLUIDA"
+            },
+            {
+              "name": "codigoUnidadeConsumidora",
+              "value": "10008155923,10022804909"
+            }
+          ]
+        }
+      },
+      "id": "345213ee-8e26-4da0-b6f4-903d0bf358fb",
+      "name": "Procura no DB CCEE",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        544
+      ],
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- CONFIGURAÇÕES ---\nconst token = $node[\"Gera Token CCEE 2\"].json[\"access_token\"];\n//const dataInicio = $json.dataInicio;\n//const dataFim = $json.dataFim;\nconst dataInicio = \"2025-12-01T00:05:00-03:00\";\nconst dataFim = \"2025-12-02T00:00:00-03:00\";\nconst situacaoMedicao = \"CONSISTIDA\";\nconst MAX_CONCURRENT = 15;\nconst uri = \"https://api-abm.ccee.org.br/v1/concessionaria/consumo/medicoes/\";\n\n// --- DADOS DA KEY READER (fora do loop) ---\n//const keyReaderAll = $items(\"Filtro de Localidade\", 0);\n//const agenteAtual = keyReaderAll[$itemIndex].json;\n\nconst codigoAgente = $('Filtro de Localidade').first().json.codigoAgente;\nconst codigoPerfil = $('Filtro de Localidade').first().json.codigoPerfil;\n\n// --- CAPTURA AGENTES DO NÓ \"Get Migrações\" ---\nconst migracoes = $json.migracao || [];\nconst agentes = migracoes\n  .map(m => m.codigoUnidadeConsumidora)\n  .filter(c => !!c);\n\nconsole.log(`Iniciando consulta para ${agentes.length} agentes...`);\n\n// --- FUNÇÃO DE CHAMADA À API COM PAGINAÇÃO ---\nasync function getMedicoes(codigoUnidadeConsumidora) {\n  let allMedicoes = [];\n  let indexProximaPagina = null;\n\n  do {\n    const options = {\n      method: \"GET\",\n      uri,\n      json: true,\n      headers: {\n        Authorization: `Bearer ${token}`,\n        codigoAgente,\n        codigoPerfil,\n        Accept: \"application/json\",\n      },\n      qs: {\n        dataInicio,\n        dataFim,\n        codigoUnidadeConsumidora,\n        situacaoMedicao,\n        indexProximaPagina,\n      },\n    };\n\n    const resp = await this.helpers.request(options);\n    const body = resp?.body ?? resp;\n\n    if (body?.medicoes) {\n      // Mantém apenas os campos necessários\n      const medicoesFiltradas = body.medicoes.map(m => ({\n        codigoUnidadeConsumidora: m.codigoUnidadeConsumidora,\n        dataReferenciaConsumo: m.dataReferenciaConsumo,\n        consumo: m.consumo,\n        situacaoMedicao: m.situacaoMedicao,\n      }));\n      allMedicoes = allMedicoes.concat(medicoesFiltradas);\n    }\n\n    indexProximaPagina = body?.indexProximaPagina || null;\n  } while (indexProximaPagina);\n\n  return {\n    codigoUnidadeConsumidora,\n    medicoes: allMedicoes,\n  };\n}\n\n// --- EXECUTOR COM LIMITE DE CONCORRÊNCIA ---\nasync function runWithLimit(codigos, limit) {\n  const results = [];\n  const queue = [...codigos];\n\n  async function worker() {\n    while (queue.length > 0) {\n      const codigo = queue.shift();\n      try {\n        const result = await getMedicoes.call(this, codigo);\n        results.push(result);\n      } catch (err) {\n        results.push({\n          codigoUnidadeConsumidora: codigo,\n          error: err.message || err.toString(),\n        });\n      }\n    }\n  }\n\n  const workers = Array.from({ length: Math.min(limit, codigos.length) }, () =>\n    worker.call(this)\n  );\n  await Promise.all(workers);\n  return results;\n}\n\n// --- EXECUÇÃO ---\nconst resultados = await runWithLimit.call(this, agentes, MAX_CONCURRENT);\n\n// --- AGRUPAMENTO E SOMA ---\nconst finais = resultados\n  .filter(r => r != null && !r.error)\n  .map(r => {\n    const totalConsumo = r.medicoes\n      .reduce((acc, m) => acc + (m.consumo || 0), 0);\n\n    const consumoFormatado = totalConsumo\n      .toFixed(2)         // 2 casas decimais\n      .replace(\".\", \",\"); // troca ponto por vírgula\n\n    const totalIntervalos = r.medicoes.length;\n\n    return {\n      json: {\n        codigoUnidadeConsumidora: r.codigoUnidadeConsumidora,\n        consumo: consumoFormatado,\n        intervalos: totalIntervalos,\n      },\n    };\n  });\nconsole.log(`Sucesso: ${finais.length}/${agentes.length} agentes processados`);\nreturn finais;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1872,
+        544
+      ],
+      "id": "ebac4781-94ab-4979-b08b-a7af1e7a4e9c",
+      "name": "Gera Dados de Medição",
+      "alwaysOutputData": false
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cron Trigger": {
+      "main": [
+        [
+          {
+            "node": "Lê DB Credenciais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transforma Dados": {
+      "main": [
+        [
+          {
+            "node": "Apaga Planilha existente",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Exporta para DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Att Data": {
+      "main": [
+        [
+          {
+            "node": "Extração Dados Medições",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Gera Token CCEE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Filtro de Localidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lê DB Credenciais": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Token CCEE": {
+      "main": [
+        [
+          {
+            "node": "Gera Lista Migrados",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gera Lista Migrados 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Lista Migrados 2": {
+      "main": [
+        [
+          {
+            "node": "Att Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Lista Migrados": {
+      "main": [
+        [
+          {
+            "node": "Transforma Dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extração Dados Medições": {
+      "main": [
+        [
+          {
+            "node": "Apaga Planilha existente 2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Exporta para DB 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apaga Planilha existente 2": {
+      "main": [
+        [
+          {
+            "node": "Cria nova Planilha 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cria nova Planilha 2": {
+      "main": [
+        []
+      ]
+    },
+    "Exporta para DB 2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apaga Planilha existente": {
+      "main": [
+        [
+          {
+            "node": "Cria nova Planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro de Localidade": {
+      "main": [
+        [
+          {
+            "node": "Gera Token CCEE 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Token CCEE 2": {
+      "main": [
+        [
+          {
+            "node": "Insira a UC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insira a UC": {
+      "main": [
+        [
+          {
+            "node": "Procura no DB CCEE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procura no DB CCEE": {
+      "main": [
+        [
+          {
+            "node": "Gera Dados de Medição",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "WvuHbxgVJHcSQ0uV"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
